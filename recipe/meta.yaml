@@ -1,5 +1,5 @@
 {% set name = "django-waffle" %}
-{% set version = "4.1.0" %}
+{% set version = "6.0.0" %}
 
 
 package:
@@ -7,8 +7,8 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/django-waffle-{{ version }}.tar.gz
-  sha256: e49d7d461d89f3bd8e53f20efe39310acca8f275c9888495e68e195345bf18b1
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: a0485c57661fe09261cd6dae9a41f5414b930d5617c2b30d10f43ca0d7524420
 
 build:
   number: 0

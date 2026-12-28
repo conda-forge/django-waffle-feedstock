@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.0.0"
+
+package:
+  name: django-waffle
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-waffle/django_waffle-${{ version }}.tar.gz
+  sha256: a0485c57661fe09261cd6dae9a41f5414b930d5617c2b30d10f43ca0d7524420
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - django >=5.2
+
+tests:
+  - python:
+      imports:
+        - waffle
+        - waffle.management
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/django-waffle/django-waffle
+  repository: https://github.com/django-waffle/django-waffle
+  documentation: https://waffle.readthedocs.io/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A feature flipper for Django.
+  description: |
+    A feature flipper for Django.
+
+extra:
+  recipe-maintainers:
+    - MichelML
+    - rxm7706
